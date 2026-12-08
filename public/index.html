@@ -1,41 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ticket Booking</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickSeat — Ticket Booking</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <h1>QuickSeat</h1>
+      <button id="toggleBookingsBtn" class="btn-secondary">My Bookings (<span id="bookingCount">0</span>)</button>
+    </div>
+  </header>
+
   <main class="container">
-    <header>
-      <p class="eyebrow">BOOK YOUR NEXT EXPERIENCE</p>
-      <h1>Ticket Booking</h1>
-      <p class="subtitle">Choose an event and reserve your tickets.</p>
-    </header>
+    <!-- Event Selector -->
+    <section class="card">
+      <h2>1. Choose an Event</h2>
+      <div id="eventList" class="event-grid"></div>
+    </section>
 
-    <section class="booking-card">
-      <h2>Make a booking</h2>
-      <form id="booking-form">
-        <label for="name">Your name</label>
-        <input id="name" name="name" type="text" placeholder="Enter your name" required>
+    <!-- Seat Map & Checkout -->
+    <div class="booking-layout">
+      <section class="card">
+        <div class="seat-header">
+          <h2 id="selectedEventTitle">2. Select Seats</h2>
+          <div class="legend">
+            <span><i class="dot available"></i> Standard</span>
+            <span><i class="dot vip"></i> VIP</span>
+            <span><i class="dot selected"></i> Selected</span>
+            <span><i class="dot booked"></i> Booked</span>
+          </div>
+        </div>
 
-        <label for="event">Select an event</label>
-        <select id="event" name="event" required>
-          <option value="">Choose an event</option>
-          <option value="Live Music Night">Live Music Night</option>
-          <option value="Tech Conference">Tech Conference</option>
-          <option value="Comedy Show">Comedy Show</option>
-        </select>
+        <div class="screen-banner">STAGE / SCREEN</div>
+        <div id="seatGrid" class="seat-grid"></div>
+      </section>
 
-        <label for="tickets">Number of tickets</label>
-        <input id="tickets" name="tickets" type="number" min="1" max="10" value="1" required>
+      <aside class="card summary-card">
+        <h2>3. Checkout</h2>
+        <div id="selectedSeatsList" class="selected-list">
+          <p class="muted">Click available seats on the map to begin.</p>
+        </div>
 
-        <button type="submit">Book tickets</button>
-        <p id="message" role="status" aria-live="polite"></p>
-      </form>
+        <div class="total-row">
+          <span>Total</span>
+          <strong id="totalPrice">$0</strong>
+        </div>
+
+        <form id="bookingForm">
+          <label>
+            Full Name
+            <input type="text" id="customerName" required placeholder="Alex Rivera" />
+          </label>
+          <label>
+            Email Address
+            <input type="email" id="customerEmail" required placeholder="alex@example.com" />
+          </label>
+          <button type="submit" id="bookBtn" class="btn-primary" disabled>Confirm Booking</button>
+        </form>
+        <p id="statusMessage" class="status-msg"></p>
+      </aside>
+    </div>
+
+    <!-- Bookings Drawer / Panel -->
+    <section id="bookingsPanel" class="card hidden">
+      <h2>Confirmed Tickets</h2>
+      <div id="bookingsList" class="bookings-list"></div>
     </section>
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>
