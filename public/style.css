@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 48px 20px;
+  background: #f3f5f9;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #5267d8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: clamp(32px, 7vw, 46px);
+}
+
+.subtitle {
+  color: #68738a;
+}
+
+.booking-card {
+  padding: 30px;
+  border: 1px solid #e3e7ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(23, 32, 51, 0.07);
+}
+
+h2 {
+  margin-top: 0;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d6dce7;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+
+button {
+  margin-top: 12px;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #5267d8;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+button:hover {
+  background: #4054c4;
+}
+
+#message {
+  min-height: 20px;
+  margin-bottom: 0;
+  color: #18794e;
+  font-size: 14px;
+}

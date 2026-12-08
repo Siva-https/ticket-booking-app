@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">BOOK YOUR NEXT EXPERIENCE</p>
+      <h1>Ticket Booking</h1>
+      <p class="subtitle">Choose an event and reserve your tickets.</p>
+    </header>
+
+    <section class="booking-card">
+      <h2>Make a booking</h2>
+      <form id="booking-form">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" placeholder="Enter your name" required>
+
+        <label for="event">Select an event</label>
+        <select id="event" name="event" required>
+          <option value="">Choose an event</option>
+          <option value="Live Music Night">Live Music Night</option>
+          <option value="Tech Conference">Tech Conference</option>
+          <option value="Comedy Show">Comedy Show</option>
+        </select>
+
+        <label for="tickets">Number of tickets</label>
+        <input id="tickets" name="tickets" type="number" min="1" max="10" value="1" required>
+
+        <button type="submit">Book tickets</button>
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
