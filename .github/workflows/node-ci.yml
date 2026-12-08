@@ -51,3 +51,32 @@ jobs:
             ghcr.io/siva-https/ticket-booking-app:latest
             ghcr.io/siva-https/ticket-booking-app:${{ github.sha }}
 
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: self-hosted
+
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - name: Login to GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Pull latest Docker image
+        run: docker pull ghcr.io/siva-https/ticket-booking-app:latest
+
+      - name: Stop and remove old container
+        run: |
+          docker stop ticket-booking-app || true
+          docker rm ticket-booking-app || true
+
+      - name: Run new container
+        run: |
+          docker run -d \
+            --name ticket-booking-app \
+            --restart unless-stopped \
+            -p 3000:3000 \
+            ghcr.io/siva-https/ticket-booking-app:latest
+
